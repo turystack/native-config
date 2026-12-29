@@ -3,7 +3,7 @@
 	"name": "@turystack/native-config",
 	"description": "The tooling of a project's iPhone and Android apps, from one config file: Xcode projects, icons, clients, texts, environments, builds and a gateway for real devices.",
 	"private": false,
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"type": "module",
 	"packageManager": "pnpm@10.12.3",
 	"sideEffects": false,
