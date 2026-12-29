@@ -1,0 +1,74 @@
+{
+	"license": "MIT",
+	"name": "@turystack/native-config",
+	"description": "The tooling of a project's iPhone and Android apps, from one config file: Xcode projects, icons, clients, texts, environments, builds and a gateway for real devices.",
+	"private": false,
+	"version": "1.0.0",
+	"type": "module",
+	"packageManager": "pnpm@10.12.3",
+	"sideEffects": false,
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"bin": {
+		"native-config": "./dist/cli.js"
+	},
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"default": "./dist/index.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"engines": {
+		"node": ">=22.18"
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "pnpm clean && tsc -p tsconfig.build.json",
+		"clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run",
+		"test:cov": "vitest run --coverage",
+		"lint": "biome lint ./src",
+		"format": "biome format --write ./src",
+		"check": "biome check ./src",
+		"check:fix": "biome check --write ./src",
+		"prepack": "pnpm run build"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/turystack/native-config.git"
+	},
+	"dependencies": {
+		"sharp": "0.35.6"
+	},
+	"peerDependencies": {
+		"@turystack/native-i18n": "^1.1.0",
+		"@turystack/native-molda": "^1.1.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.4",
+		"@turystack/native-i18n": "^1.1.0",
+		"@turystack/native-molda": "^1.1.0",
+		"@types/node": "^24.0.0",
+		"@vitest/coverage-v8": "^4.1.10",
+		"typescript": "^7.0.2",
+		"vitest": "^4.1.10"
+	},
+	"turystack": {
+		"catalog": {
+			"level": "when-needed",
+			"area": "iPhone and Android",
+			"purpose": "Generates, checks, builds and runs the native apps from one config file",
+			"useWhen": "The product has an app for iPhone or Android",
+			"instead": "Scripts of the project's own for Xcode, icons and environments",
+			"requires": "native-molda and native-i18n; Xcode for iOS, the Android SDK for Android"
+		}
+	}
+}
